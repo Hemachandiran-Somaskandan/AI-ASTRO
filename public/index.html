@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AI ASTRO — Vedic Cosmic Oracle</title>
+<meta name="description" content="Get your personalized Vedic astrology reading powered by AI. Discover your Rasi, Nakshatra, Dasha & daily predictions."/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#d4a853;--gold2:#f0c870;--gold3:#7a5c1e;
+  --purple:#6c5ce7;--purple2:#a29bfe;--purple3:#2d1b69;
+  --teal:#00cec9;--teal2:#55efc4;
+  --bg:#06040f;--bg2:#0d0820;--bg3:#130e2a;
+  --text:#e8e0ff;--text2:#a09bc0;
+  --card:#120d28;--card2:#1a1240;
+  --border:rgba(180,150,255,0.15);--border2:rgba(212,168,83,0.3);
+  --wa:#25d366;--wa2:#128c7e;
+}
+body{background:var(--bg);color:var(--text);font-family:'Raleway',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(1px 1px at 8% 12%,#fff8 0,transparent 100%),
+  radial-gradient(1px 1px at 22% 38%,#fff5 0,transparent 100%),
+  radial-gradient(1.5px 1.5px at 38% 8%,#fff9 0,transparent 100%),
+  radial-gradient(1px 1px at 52% 58%,#fff5 0,transparent 100%),
+  radial-gradient(1px 1px at 68% 22%,#fff7 0,transparent 100%),
+  radial-gradient(1.5px 1.5px at 78% 72%,#fff8 0,transparent 100%),
+  radial-gradient(1px 1px at 88% 42%,#fff6 0,transparent 100%),
+  radial-gradient(1px 1px at 14% 68%,#fff5 0,transparent 100%),
+  radial-gradient(1.5px 1.5px at 58% 88%,#fff8 0,transparent 100%),
+  radial-gradient(1px 1px at 46% 33%,#d4a85344 0,transparent 100%),
+  radial-gradient(1px 1px at 70% 52%,#a29bfe44 0,transparent 100%);
+  pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:24px 16px 60px}
+.hdr{text-align:center;padding:28px 0 22px}
+.hdr-logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:6px}
+.hdr-planet{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#afa9ec,#534ab7 60%,#26215c);box-shadow:0 0 24px 6px rgba(108,92,231,0.4)}
+.hdr-name{font-family:'Cinzel Decorative',serif;font-size:28px;font-weight:700;background:linear-gradient(135deg,var(--gold2),var(--purple2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr-sub{font-size:11px;letter-spacing:4px;color:var(--teal);text-transform:uppercase;opacity:.8;margin-top:4px}
+.hdr-line{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:12px auto 0}
+.live-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.live-badge{background:rgba(0,184,148,0.12);border:1px solid rgba(0,184,148,0.35);border-radius:20px;padding:5px 14px;font-size:11px;color:var(--teal2);display:flex;align-items:center;gap:6px;letter-spacing:1px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--teal2);animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.rzp-badge{background:rgba(51,149,255,0.1);border:1px solid rgba(51,149,255,0.3);border-radius:20px;padding:5px 14px;font-size:11px;color:#70b5ff}
+.pricing-banner{display:flex;gap:10px;margin-bottom:18px}
+.price-card{flex:1;border-radius:14px;padding:14px 12px;text-align:center;border:1px solid var(--border)}
+.price-card.free{background:rgba(0,184,148,0.07);border-color:rgba(0,184,148,0.25)}
+.price-card.paid{background:rgba(212,168,83,0.07);border-color:var(--border2)}
+.price-icon{font-size:20px;margin-bottom:5px}
+.price-label{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.price-label.free{color:var(--teal2)}.price-label.paid{color:var(--gold2)}
+.price-items{font-size:10px;color:var(--text2);margin-top:5px;line-height:1.7}
+.price-tag{font-family:'Cinzel',serif;font-size:18px;margin-top:5px}
+.price-tag.free{color:var(--teal)}.price-tag.paid{color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:18px}
+.card-title{font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card-title span{flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full{grid-column:1/-1}
+label{font-size:10px;letter-spacing:2px;color:var(--text2);text-transform:uppercase}
+input,select{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 13px;color:var(--text);font-family:'Raleway',sans-serif;font-size:14px;outline:none;transition:border-color .2s}
+input:focus,select:focus{border-color:var(--purple2)}
+select option{background:var(--bg3)}
+input::placeholder{color:var(--text2);opacity:.5}
+.pills{display:flex;gap:8px}
+.pill{flex:1;padding:9px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--text2);font-family:'Raleway',sans-serif;font-size:12px;cursor:pointer;transition:all .2s;text-align:center}
+.pill.active{border-color:var(--purple);background:rgba(108,92,231,0.18);color:var(--purple2)}
+.btn-cosmic{width:100%;padding:15px;border:none;border-radius:13px;background:linear-gradient(135deg,#4a3a9e,#6c5ce7,#534ab7);color:#fff;font-family:'Cinzel',serif;font-size:14px;letter-spacing:3px;cursor:pointer;transition:transform .15s,box-shadow .15s;margin-top:6px}
+.btn-cosmic:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(108,92,231,0.45)}
+.btn-cosmic:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.action-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn-wa{flex:1;min-width:120px;padding:13px 10px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--wa2),var(--wa));color:#fff;font-family:'Raleway',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:transform .15s,box-shadow .15s}
+.btn-wa:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,211,102,0.4)}
+.btn-pdf{flex:1;min-width:120px;padding:13px 10px;border:none;border-radius:12px;background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;font-family:'Raleway',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:transform .15s,box-shadow .15s}
+.btn-pdf:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(231,76,60,0.4)}
+.btn-new{flex:1;min-width:100px;padding:13px 10px;border:1px solid var(--border2);border-radius:12px;background:transparent;color:var(--gold);font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;cursor:pointer;transition:all .2s}
+.btn-new:hover{background:rgba(212,168,83,0.1)}
+.loading{text-align:center;padding:44px 20px}
+.orb{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#afa9ec,#534ab7 60%,#26215c);margin:0 auto 18px;animation:pulse 2s ease-in-out infinite;box-shadow:0 0 32px rgba(108,92,231,0.5)}
+@keyframes pulse{0%,100%{box-shadow:0 0 32px rgba(108,92,231,0.5);transform:scale(1)}50%{box-shadow:0 0 56px rgba(212,168,83,0.5);transform:scale(1.08)}}
+.loading-txt{font-family:'Cinzel',serif;color:var(--gold);font-size:13px;letter-spacing:2px;animation:fade 2.2s ease-in-out infinite}
+@keyframes fade{0%,100%{opacity:.4}50%{opacity:1}}
+.plan-chooser{display:flex;gap:10px;margin-bottom:16px}
+.plan-opt{flex:1;border:1px solid var(--border);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .2s;position:relative;background:var(--bg3)}
+.plan-opt.active{border-color:var(--gold);background:rgba(212,168,83,0.1)}
+.plan-opt .badge{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0a0918;font-size:9px;font-family:'Cinzel',serif;letter-spacing:1px;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.plan-opt .price{font-family:'Cinzel',serif;font-size:22px;color:var(--gold2)}
+.plan-opt .name{font-size:10px;color:var(--text2);margin-top:2px;letter-spacing:1px}
+.plan-opt .perks{font-size:10px;color:var(--text);margin-top:7px;line-height:1.8;text-align:left}
+.result{animation:slideUp .5s ease forwards}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.rasi-badge{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--card2),var(--purple3));border:1px solid var(--border2);border-radius:14px;padding:18px;margin-bottom:14px}
+.rasi-symbol{font-size:38px;line-height:1}
+.rasi-info h2{font-family:'Cinzel Decorative',serif;font-size:17px;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.rasi-info p{font-size:11px;color:var(--teal);letter-spacing:1px;margin-top:3px}
+.score-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.score-chip{flex:1;min-width:68px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:10px 6px;text-align:center}
+.score-num{font-family:'Cinzel',serif;font-size:20px;line-height:1}
+.score-lbl{font-size:9px;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.section{margin-bottom:12px;border-left:2px solid var(--purple);padding-left:12px}
+.section-title{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--purple2);text-transform:uppercase;margin-bottom:4px}
+.section-body{font-size:13px;line-height:1.7;color:var(--text)}
+.nak-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.nak-item{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:9px;text-align:center}
+.nak-name{font-family:'Cinzel',serif;font-size:10px;color:var(--gold);letter-spacing:1px}
+.nak-val{font-size:12px;color:var(--text);margin-top:2px}
+.lucky-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.lucky-tag{background:rgba(212,168,83,0.1);border:1px solid var(--border2);border-radius:8px;padding:5px 11px;font-size:11px;color:var(--gold)}
+.lucky-tag strong{color:var(--gold2)}
+.remedy-box{background:linear-gradient(135deg,rgba(0,206,201,0.08),rgba(85,239,196,0.05));border:1px solid rgba(0,206,201,0.2);border-radius:12px;padding:13px}
+.remedy-box .section-title{color:var(--teal)}
+.remedy-box .section-body{font-size:12px}
+.locked-card{position:relative;overflow:hidden;max-height:170px}
+.blur-content{filter:blur(5px);user-select:none;pointer-events:none;padding:14px}
+.lock-gate{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,transparent 0%,var(--card) 45%);padding:50px 20px 20px;text-align:center}
+.lock-icon{font-size:28px;margin-bottom:6px}
+.lock-title{font-family:'Cinzel',serif;font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:4px}
+.lock-sub{font-size:11px;color:var(--text2);margin-bottom:12px}
+.btn-unlock{padding:12px 28px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--gold3),var(--gold));color:#0a0918;font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;cursor:pointer;transition:all .2s}
+.btn-unlock:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(212,168,83,0.4)}
+.success-badge{background:rgba(0,184,148,0.12);border:1px solid rgba(0,184,148,0.3);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--teal2);text-align:center;margin-bottom:14px}
+.pay-drawer{position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--card2);border-top:1px solid var(--border2);border-radius:24px 24px 0 0;padding:24px 20px 32px;max-width:720px;margin:0 auto;transform:translateY(100%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.pay-drawer.open{transform:translateY(0)}
+.drawer-handle{width:36px;height:4px;border-radius:2px;background:var(--border2);margin:0 auto 18px}
+.drawer-title{font-family:'Cinzel Decorative',serif;font-size:16px;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px;text-align:center}
+.drawer-sub{font-size:11px;color:var(--text2);text-align:center;margin-bottom:18px}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:199;display:none}
+.drawer-overlay.show{display:block}
+.btn-rzp{width:100%;padding:15px;border:none;border-radius:13px;background:linear-gradient(135deg,#1a5cbb,#3395ff);color:#fff;font-family:'Cinzel',serif;font-size:14px;letter-spacing:2px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
+.btn-rzp:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(51,149,255,0.4)}
+.btn-rzp:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.secure-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:10px;color:var(--text2);opacity:.7}
+.btn-drawer-close{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--text2);font-size:12px;cursor:pointer;margin-top:8px;transition:all .2s}
+.disclaimer{font-size:10px;color:var(--text2);text-align:center;opacity:.5;margin-top:18px;line-height:1.6}
+.error-box{background:rgba(225,60,60,.1);border:1px solid rgba(225,60,60,.3);border-radius:12px;padding:14px;color:#ff8080;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="hdr-logo"><div class="hdr-planet"></div><div class="hdr-name">AI ASTRO</div></div>
+    <div class="hdr-sub">✦ Vedic · AI · Cosmic Oracle ✦</div>
+    <div class="hdr-line"></div>
+  </div>
+  <div class="live-row">
+    <div class="live-badge"><div class="live-dot"></div>Payments Live</div>
+    <div class="rzp-badge">🔒 Powered by Razorpay</div>
+  </div>
+  <div class="pricing-banner">
+    <div class="price-card free">
+      <div class="price-icon">🌙</div>
+      <div class="price-label free">Free Preview</div>
+      <div class="price-items">Rasi · Nakshatra<br>Lagna · Dasha · Scores</div>
+      <div class="price-tag free">₹0</div>
+    </div>
+    <div class="price-card paid">
+      <div class="price-icon">⭐</div>
+      <div class="price-label paid">Full Reading</div>
+      <div class="price-items">All predictions + Lucky<br>Remedy · PDF · WhatsApp</div>
+      <div class="price-tag paid">₹99</div>
+    </div>
+  </div>
+  <div class="card" id="formCard">
+    <div class="card-title">✦ Your Birth Details <span></span></div>
+    <div class="form-grid">
+      <div class="form-group full"><label>Full Name</label><input type="text" id="name" placeholder="e.g. Arjun Krishnamurthy"/></div>
+      <div class="form-group"><label>Date of Birth</label><input type="date" id="dob"/></div>
+      <div class="form-group"><label>Time of Birth</label><input type="time" id="tob"/></div>
+      <div class="form-group full"><label>Place of Birth</label><input type="text" id="pob" placeholder="e.g. Chennai, Tamil Nadu"/></div>
+      <div class="form-group full"><label>Phone (for payment receipt)</label><input type="tel" id="phone" placeholder="e.g. 9876543210"/></div>
+      <div class="form-group"><label>Language</label><select id="lang"><option value="English">English</option><option value="Tamil">Tamil (Romanized)</option><option value="bilingual">Bilingual</option></select></div>
+      <div class="form-group"><label>Gender</label><div class="pills"><button class="pill active" onclick="setPill(this,'Male')">♂ Male</button><button class="pill" onclick="setPill(this,'Female')">♀ Female</button></div></div>
+    </div>
+    <button class="btn-cosmic" id="submitBtn" onclick="getReading()">✦ Reveal My Cosmic Reading ✦</button>
+  </div>
+  <div id="loadingDiv" style="display:none" class="card">
+    <div class="loading">
+      <div class="orb"></div>
+      <div class="loading-txt" id="loadingTxt">Consulting the Stars...</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:6px">Calculating Rasi · Nakshatra · Dasabhukti</div>
+    </div>
+  </div>
+  <div id="resultDiv" style="display:none"></div>
+</div>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="pay-drawer" id="payDrawer">
+  <div class="drawer-handle"></div>
+  <div class="drawer-title">Unlock Your Full Reading</div>
+  <div class="drawer-sub">Complete cosmic blueprint — predictions, remedy, PDF & WhatsApp</div>
+  <div class="plan-chooser">
+    <div class="plan-opt active" id="opt99" onclick="choosePlan(99)">
+      <div class="badge">BEST</div>
+      <div class="price">₹99</div>
+      <div class="name">FULL READING</div>
+      <div class="perks">✦ All 4 predictions<br>✦ Lucky elements<br>✦ Remedy + Mantra<br>✦ PDF download<br>✦ WhatsApp share</div>
+    </div>
+    <div class="plan-opt" id="opt49" onclick="choosePlan(49)">
+      <div class="price">₹49</div>
+      <div class="name">PDF ONLY</div>
+      <div class="perks">✦ Basic reading<br>✦ Scores<br>✦ PDF download<br>&nbsp;<br>&nbsp;</div>
+    </div>
+  </div>
+  <button class="btn-rzp" id="rzpBtn" onclick="launchRazorpay()">🔒 Pay ₹<span id="drawerAmt">99</span> via Razorpay</button>
+  <div class="secure-row">🔒 SSL Encrypted &nbsp;·&nbsp; UPI · Cards · NetBanking &nbsp;·&nbsp; Instant Unlock</div>
+  <button class="btn-drawer-close" onclick="closeDrawer()">Maybe later</button>
+</div>
+<script>
+// ⚙️ CONFIG — Replace BACKEND_URL with your deployed server URL
+const BACKEND_URL = ''; // leave empty if hosted on same domain, else paste your backend URL
+const RZP_KEY = 'rzp_test_SstNZaIxpE91MG';
+
+let gender='Male', readingData=null, userName='', userDob='', userPhone='', isPaid=false, chosenPlan=99;
+const loadMsgs=['Consulting the Stars...','Mapping Your Nakshatra...','Reading Planetary Positions...','Calculating Your Dasabhukti...','Summoning Cosmic Insights...'];
+let loadTimer;
+
+function setPill(el,v){document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');gender=v;}
+function choosePlan(v){chosenPlan=v;document.getElementById('opt99').classList.toggle('active',v===99);document.getElementById('opt49').classList.toggle('active',v===49);document.getElementById('drawerAmt').textContent=v;}
+function openDrawer(){document.getElementById('payDrawer').classList.add('open');document.getElementById('drawerOverlay').classList.add('show');}
+function closeDrawer(){document.getElementById('payDrawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('show');}
+function scoreColor(n){const s=parseInt(n)||5;return s>=8?'#55efc4':s>=6?'#d4a853':'#ff7675';}
+
+async function getReading(){
+  const name=document.getElementById('name').value.trim();
+  const dob=document.getElementById('dob').value;
+  const tob=document.getElementById('tob').value;
+  const pob=document.getElementById('pob').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const lang=document.getElementById('lang').value;
+  if(!name||!dob||!tob||!pob){alert('Please fill all required fields ✦');return;}
+  userName=name;userDob=dob;userPhone=phone;
+  document.getElementById('formCard').style.display='none';
+  document.getElementById('loadingDiv').style.display='block';
+  document.getElementById('resultDiv').style.display='none';
+  let i=0;loadTimer=setInterval(()=>{i=(i+1)%loadMsgs.length;const el=document.getElementById('loadingTxt');if(el)el.textContent=loadMsgs[i];},2000);
+  try{
+    const res=await fetch(`${BACKEND_URL}/api/reading`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,dob,tob,pob,gender,lang})});
+    const data=await res.json();
+    clearInterval(loadTimer);
+    if(data.error)throw new Error(data.error);
+    readingData=data.reading;
+    renderResult(name,dob,readingData);
+  }catch(e){
+    clearInterval(loadTimer);
+    document.getElementById('loadingDiv').style.display='none';
+    document.getElementById('formCard').style.display='block';
+    document.getElementById('resultDiv').innerHTML=`<div class="card"><div class="error-box">⚠ ${e.message||'Reading service unavailable. Please try again.'}<br><small style="opacity:.6">Make sure your backend server is running.</small></div></div>`;
+    document.getElementById('resultDiv').style.display='block';
+  }
+}
+
+async function launchRazorpay(){
+  const btn=document.getElementById('rzpBtn');
+  btn.disabled=true;btn.textContent='Opening payment...';
+  try{
+    const orderRes=await fetch(`${BACKEND_URL}/api/create-order`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:chosenPlan,name:userName,phone:userPhone})});
+    const order=await orderRes.json();
+    if(order.error)throw new Error(order.error);
+    const options={
+      key:RZP_KEY,
+      amount:order.amount,
+      currency:'INR',
+      name:'AI ASTRO',
+      description:chosenPlan===99?'Full Vedic Cosmic Reading':'Vedic Reading PDF',
+      order_id:order.id,
+      prefill:{name:userName,contact:userPhone||''},
+      notes:{reading_for:userName,dob:userDob},
+      theme:{color:'#6c5ce7'},
+      handler:async function(response){
+        // verify payment on backend
+        try{
+          const verify=await fetch(`${BACKEND_URL}/api/verify-payment`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(response)});
+          const v=await verify.json();
+          if(v.success){
+            closeDrawer();
+            isPaid=true;
+            renderResult(userName,userDob,readingData);
+            window.scrollTo({top:0,behavior:'smooth'});
+          }else{alert('Payment verification failed. Please contact support.');}
+        }catch(err){alert('Payment verification error: '+err.message);}
+      },
+      modal:{ondismiss:function(){btn.disabled=false;btn.innerHTML=`🔒 Pay ₹<span id="drawerAmt">${chosenPlan}</span> via Razorpay`;}}
+    };
+    const rzp=new Razorpay(options);
+    rzp.open();
+    btn.disabled=false;btn.innerHTML=`🔒 Pay ₹<span id="drawerAmt">${chosenPlan}</span> via Razorpay`;
+  }catch(e){
+    btn.disabled=false;btn.innerHTML=`🔒 Pay ₹<span id="drawerAmt">${chosenPlan}</span> via Razorpay`;
+    alert('Could not open payment: '+e.message);
+  }
+}
+
+function renderResult(name,dob,d){
+  document.getElementById('loadingDiv').style.display='none';
+  const fmt=new Date(dob).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  const paidBadge=isPaid?`<div class="success-badge">✅ Full Reading Unlocked · Payment Successful!</div>`:'';
+  const fullContent=isPaid?`
+  <div class="card">
+    <div class="card-title">✦ Nakshatra & Dasha <span></span></div>
+    <div class="section"><div class="section-title">⭐ Nakshatra Influence</div><div class="section-body">${d.nakshatra_influence}</div></div>
+    <div class="section"><div class="section-title">🪐 Dasha Prediction</div><div class="section-body">${d.dasha_prediction}</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">✦ Lucky Elements <span></span></div>
+    <div class="lucky-row">
+      <div class="lucky-tag">🎨 Color: <strong>${d.lucky_color}</strong></div>
+      <div class="lucky-tag">🔢 Number: <strong>${d.lucky_number}</strong></div>
+      <div class="lucky-tag">⏰ Time: <strong>${d.lucky_time}</strong></div>
+      <div class="lucky-tag">🧭 Direction: <strong>${d.lucky_direction}</strong></div>
+    </div>
+    <div class="remedy-box">
+      <div class="section-title">🌿 Today's Remedy</div>
+      <div class="section-body">${d.remedy}</div>
+      <div style="margin-top:8px;font-size:11px;color:var(--teal)">🕉 Mantra: <em>${d.mantra}</em></div>
+    </div>
+  </div>`:`
+  <div class="card locked-card">
+    <div class="blur-content">
+      <div class="section"><div class="section-title">⭐ Nakshatra Influence</div><div class="section-body">${d.nakshatra_influence}</div></div>
+      <div class="section"><div class="section-title">🌿 Today's Remedy</div><div class="section-body">${d.remedy}</div></div>
+    </div>
+    <div class="lock-gate">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">Unlock Full Reading</div>
+      <div class="lock-sub">Nakshatra · Dasha · Lucky · Remedy · PDF · WhatsApp</div>
+      <button class="btn-unlock" onclick="openDrawer()">✦ Unlock for ₹99</button>
+    </div>
+  </div>`;
+  const actionRow=isPaid?`
+  <div class="action-row">
+    <button class="btn-pdf" onclick="downloadPDF()">📄 Download PDF</button>
+    <button class="btn-wa" onclick="shareWhatsApp()">💬 WhatsApp</button>
+    <button class="btn-new" onclick="resetForm()">↩ New</button>
+  </div>`:`
+  <div class="action-row">
+    <button class="btn-unlock" style="flex:2;padding:13px 20px" onclick="openDrawer()">✦ Unlock Full Reading — ₹99</button>
+    <button class="btn-new" onclick="resetForm()">↩ New</button>
+  </div>`;
+  document.getElementById('resultDiv').innerHTML=`
+  <div class="result">
+    ${paidBadge}
+    <div class="card">
+      <div class="card-title">✦ Your Cosmic Blueprint <span></span></div>
+      <div style="font-size:11px;color:var(--text2);margin-bottom:14px;letter-spacing:1px">${name} · Born ${fmt}</div>
+      <div class="rasi-badge">
+        <div class="rasi-symbol">${d.rasi_symbol||'🌙'}</div>
+        <div class="rasi-info"><h2>${d.rasi} Rasi</h2><p>Nakshatra: ${d.nakshatra} · Pada ${d.pada}</p><p style="margin-top:2px">Lagna: ${d.lagna}</p></div>
+      </div>
+      <div class="nak-grid">
+        <div class="nak-item"><div class="nak-name">Mahadasha</div><div class="nak-val">${d.dasha}</div></div>
+        <div class="nak-item"><div class="nak-name">Antardasha</div><div class="nak-val">${d.antardasha}</div></div>
+        <div class="nak-item"><div class="nak-name">Remaining</div><div class="nak-val" style="font-size:10px">${d.dasha_remaining}</div></div>
+      </div>
+      <div class="section"><div class="section-title">Today's Energy</div><div class="section-body">${d.overall_summary}</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">✦ Daily Scores <span></span></div>
+      <div class="score-row">
+        <div class="score-chip"><div class="score-num" style="color:${scoreColor(d.overall_score)}">${d.overall_score}</div><div class="score-lbl">Overall</div></div>
+        <div class="score-chip"><div class="score-num" style="color:${scoreColor(d.wealth_score)}">${d.wealth_score}</div><div class="score-lbl">Wealth</div></div>
+        <div class="score-chip"><div class="score-num" style="color:${scoreColor(d.health_score)}">${d.health_score}</div><div class="score-lbl">Health</div></div>
+        <div class="score-chip"><div class="score-num" style="color:${scoreColor(d.love_score)}">${d.love_score}</div><div class="score-lbl">Love</div></div>
+        <div class="score-chip"><div class="score-num" style="color:${scoreColor(d.career_score)}">${d.career_score}</div><div class="score-lbl">Career</div></div>
+      </div>
+      <div class="section"><div class="section-title">💰 Wealth & Finance</div><div class="section-body">${d.wealth}</div></div>
+      <div class="section"><div class="section-title">❤️ Love & Relations</div><div class="section-body">${d.love}</div></div>
+      <div class="section"><div class="section-title">🏥 Health & Energy</div><div class="section-body">${d.health}</div></div>
+      <div class="section"><div class="section-title">💼 Career & Business</div><div class="section-body">${d.career}</div></div>
+    </div>
+    ${fullContent}
+    ${actionRow}
+    <div class="disclaimer">For entertainment & spiritual guidance only · AI ASTRO · Powered by Vedic Jyotish & Claude AI</div>
+  </div>`;
+  document.getElementById('resultDiv').style.display='block';
+}
+
+function downloadPDF(){
+  if(!readingData)return;
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  const d=readingData;const W=210,pad=20;
+  const today=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  doc.setFillColor(6,4,15);doc.rect(0,0,W,297,'F');
+  doc.setFillColor(26,18,64);doc.rect(0,0,W,42,'F');
+  doc.setTextColor(212,168,83);doc.setFontSize(22);doc.setFont('helvetica','bold');doc.text('AI ASTRO',W/2,18,{align:'center'});
+  doc.setFontSize(8);doc.setTextColor(160,155,192);doc.text('VEDIC · AI · COSMIC ORACLE',W/2,26,{align:'center'});
+  doc.setFontSize(8);doc.setTextColor(100,90,160);doc.text(today,W/2,34,{align:'center'});
+  doc.setFillColor(18,13,40);doc.roundedRect(pad,48,W-40,26,4,4,'F');
+  doc.setTextColor(240,200,112);doc.setFontSize(13);doc.setFont('helvetica','bold');doc.text(userName,pad+6,57);
+  doc.setTextColor(0,206,201);doc.setFontSize(8);doc.text(`${d.rasi} Rasi · ${d.nakshatra} Nakshatra (Pada ${d.pada}) · Lagna: ${d.lagna}`,pad+6,64);
+  doc.setTextColor(160,155,192);doc.setFontSize(7);doc.text(`Mahadasha: ${d.dasha} · Antardasha: ${d.antardasha} · Remaining: ${d.dasha_remaining}`,pad+6,70);
+  let sx=pad;const sw=34,sy=82;
+  [['Overall',d.overall_score],['Wealth',d.wealth_score],['Health',d.health_score],['Love',d.love_score],['Career',d.career_score]].forEach(([lbl,val])=>{
+    doc.setFillColor(19,14,42);doc.roundedRect(sx,sy,sw,18,3,3,'F');
+    const cv=parseInt(val)||5;
+    if(cv>=8)doc.setTextColor(85,239,196);else if(cv>=6)doc.setTextColor(212,168,83);else doc.setTextColor(255,118,117);
+    doc.setFontSize(13);doc.setFont('helvetica','bold');doc.text(String(val),sx+sw/2,sy+10,{align:'center'});
+    doc.setTextColor(100,90,160);doc.setFontSize(7);doc.setFont('helvetica','normal');doc.text(lbl.toUpperCase(),sx+sw/2,sy+16,{align:'center'});
+    sx+=sw+1.5;
+  });
+  let y=108;
+  [['Today Overview',d.overall_summary],['Wealth & Finance',d.wealth],['Love & Relationships',d.love],['Health & Energy',d.health],['Career & Business',d.career],['Nakshatra Influence',d.nakshatra_influence],['Dasha Prediction',d.dasha_prediction]].forEach(([t,b])=>{
+    doc.setDrawColor(108,92,231);doc.setLineWidth(0.5);doc.line(pad,y,pad,y+28);
+    doc.setTextColor(162,155,254);doc.setFontSize(7);doc.setFont('helvetica','bold');doc.text(t.toUpperCase(),pad+4,y+6);
+    doc.setTextColor(232,224,255);doc.setFontSize(8.5);doc.setFont('helvetica','normal');
+    const lines=doc.splitTextToSize(b||'',W-48);doc.text(lines,pad+4,y+12);
+    y+=Math.max(26,lines.length*5+13);
+    if(y>260){doc.addPage();doc.setFillColor(6,4,15);doc.rect(0,0,W,297,'F');y=20;}
+  });
+  if(y>252){doc.addPage();doc.setFillColor(6,4,15);doc.rect(0,0,W,297,'F');y=20;}
+  doc.setFillColor(15,30,28);doc.roundedRect(pad,y,W-40,34,4,4,'F');
+  doc.setDrawColor(0,206,201);doc.setLineWidth(0.3);doc.roundedRect(pad,y,W-40,34,4,4,'S');
+  doc.setTextColor(0,206,201);doc.setFontSize(7);doc.setFont('helvetica','bold');doc.text('LUCKY ELEMENTS · REMEDY · MANTRA',pad+6,y+8);
+  doc.setTextColor(240,200,112);doc.setFontSize(8);doc.setFont('helvetica','normal');
+  doc.text(`Color: ${d.lucky_color}  ·  Number: ${d.lucky_number}  ·  Time: ${d.lucky_time}  ·  Direction: ${d.lucky_direction}`,pad+6,y+15);
+  doc.setTextColor(200,220,200);
+  const rem=doc.splitTextToSize(`Remedy: ${d.remedy}`,W-50);doc.text(rem,pad+6,y+21);
+  doc.text(`Mantra: ${d.mantra}`,pad+6,y+21+rem.length*4.5);
+  doc.setFillColor(10,9,24);doc.rect(0,285,W,12,'F');
+  doc.setTextColor(80,70,120);doc.setFontSize(7);doc.text('AI ASTRO · Vedic Jyotish powered by Claude AI · For spiritual guidance only',W/2,292,{align:'center'});
+  doc.save(`AI_ASTRO_${userName.replace(/\s+/g,'_')}_Reading.pdf`);
+}
+
+function shareWhatsApp(){
+  if(!readingData)return;
+  const d=readingData;
+  const today=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  const msg=`🔮 *AI ASTRO — My Cosmic Reading*\n📅 ${today}\n\n`+
+  `🌙 *Rasi:* ${d.rasi} | *Nakshatra:* ${d.nakshatra} (Pada ${d.pada})\n`+
+  `🪐 *Dasha:* ${d.dasha} / ${d.antardasha}\n\n`+
+  `📊 *Today's Scores:*\nOverall: ${d.overall_score}/10 · Wealth: ${d.wealth_score}/10\n`+
+  `Health: ${d.health_score}/10 · Love: ${d.love_score}/10 · Career: ${d.career_score}/10\n\n`+
+  `✨ ${d.overall_summary}\n\n`+
+  `🎨 Lucky Color: ${d.lucky_color} | 🔢 Number: ${d.lucky_number}\n`+
+  `🕉 Mantra: ${d.mantra}\n\n`+
+  `_Get your free reading → AI ASTRO ✦_`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function resetForm(){
+  document.getElementById('resultDiv').style.display='none';
+  document.getElementById('formCard').style.display='block';
+  readingData=null;isPaid=false;
+}
+</script>
+</body>
+</html>
